@@ -13,7 +13,7 @@
       flake = false;
     };
     csources = {
-      url = "github:nim-lang/csources_v3?rev=eeab3ac46e93f10efda8e58c4db02b9438319d71";
+      url = "github:nim-lang/csources_v3?rev=a7a446aa4e2d73cf120c6735b7c1a903cfddb56a";
       flake = false;
     };
     # WARNING: Does not work with 'github:' schema URLs.
