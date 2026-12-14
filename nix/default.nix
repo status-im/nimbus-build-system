@@ -5,10 +5,11 @@
   nimble,
   checksums,
   csources,
+  nimony,
   # Options: nimbus_light_client, nimbus_validator_client, nimbus_signing_node, all
   targets ? ["build-nim"],
   # Options: 0,1,2
-  verbosity ? 1,
+  verbosity ? 2,
   # Perform 2-stage bootstrap instead of 3-stage to save time.
   quickAndDirty ? true,
   # These are the only platforms tested in CI and considered stable.
@@ -74,8 +75,9 @@ in stdenv.mkDerivation rec {
     mkdir dist
     cp -r ${nimble}    dist/nimble
     cp -r ${checksums} dist/checksums
-    cp -r ${csources} csources_v3
-    chmod 777 -R dist/nimble csources_v3
+    cp -r ${nimony}    dist/nimony
+    cp -r ${csources} csources_v4
+    chmod 777 -R dist/nimble csources_v4
     popd
   '';
 
