@@ -74,8 +74,8 @@ in stdenv.mkDerivation rec {
     mkdir dist
     cp -r ${nimble}    dist/nimble
     cp -r ${checksums} dist/checksums
-    cp -r ${csources} csources_v3
-    chmod 777 -R dist/nimble csources_v3
+    cp -r ${csources} csources_v4
+    chmod 777 -R dist/nimble csources_v4
     popd
   '';
 
