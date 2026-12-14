@@ -21,7 +21,7 @@ jobs:
           - target:
               os: macos
               cpu: arm64
-            runs_on: [macos-latest]
+            runs_on: [self-hosted, macOS, ARM64]
 
           - target:
               os: linux
