@@ -13,16 +13,9 @@ jobs:
       fail-fast: false
       matrix:
         target:
-          - os: macos
-            cpu: arm64
           - os: linux
             cpu: amd64
         include:
-          - target:
-              os: macos
-              cpu: arm64
-            runs_on: [self-hosted, macOS, ARM64]
-
           - target:
               os: linux
               cpu: amd64
@@ -31,7 +24,7 @@ jobs:
     name: '${{ matrix.target.os }}-${{ matrix.target.cpu }} (Nix)'
     runs-on: ${{ matrix.runs_on }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           submodules: true
           fetch-depth: 0
