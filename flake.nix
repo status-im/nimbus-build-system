@@ -16,12 +16,16 @@
       url = "github:nim-lang/csources_v4?rev=a7a446aa4e2d73cf120c6735b7c1a903cfddb56a";
       flake = false;
     };
+    nimony = {
+      url = "github:nim-lang/nimony?rev=95afaa04c950bca65dd34054e39aba68956b14ff";
+      flake = false;
+    };
     # WARNING: Does not work with 'github:' schema URLs.
     # https://github.com/NixOS/nix/issues/14982
     self.submodules = true;
   };
 
-  outputs = { self, nixpkgs, checksums, csources, nimble }:
+  outputs = { self, nixpkgs, checksums, csources, nimble, nimony }:
     let
       stableSystems = [
         "x86_64-linux" "aarch64-linux" "armv7a-linux"
@@ -37,7 +41,7 @@
       packages = forAllSystems (system: let
         buildTarget = pkgsFor.${system}.callPackage ./nix/default.nix {
           src = self;
-          inherit checksums csources nimble stableSystems;
+          inherit checksums csources nimble nimony stableSystems;
         };
         build = targets: buildTarget.override { inherit targets; };
       in rec {
