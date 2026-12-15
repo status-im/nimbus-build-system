@@ -13,9 +13,16 @@ jobs:
       fail-fast: false
       matrix:
         target:
+          - os: macos
+            cpu: arm64
           - os: linux
             cpu: amd64
         include:
+          - target:
+              os: macos
+              cpu: arm64
+            runs_on: bladerunner-macos
+
           - target:
               os: linux
               cpu: amd64
@@ -28,6 +35,11 @@ jobs:
         with:
           submodules: true
           fetch-depth: 0
+
+      # BladeRunner VMs are ephemeral and ship without Nix.
+      - name: Install Nix
+        if: runner.os == 'macOS'
+        uses: cachix/install-nix-action@v31
 
       - name: Check Flake input commits
         run: nix flake check -L '.?submodules=1'
