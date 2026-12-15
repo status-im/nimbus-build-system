@@ -20,8 +20,8 @@
     "csources": {
       "flake": false,
       "locked": {
-        "lastModified": 1762688095,
-        "narHash": "sha256-pTcm2y+HDOuTol8DyoJMOMHsUA6QrgwGdfcOu1NX4PU=",
+        "lastModified": 1793372384,
+        "narHash": "sha256-sYtPdgnztvllfmjDfIq1iW6laQ7+ctgmV0HIqDTkHLU=",
         "owner": "nim-lang",
         "repo": "csources_v4",
         "rev": "a7a446aa4e2d73cf120c6735b7c1a903cfddb56a",
@@ -54,6 +54,23 @@
         "url": "https://github.com/nim-lang/nimble"
       }
     },
+    "nimony": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795248363,
+        "narHash": "sha256-pyleQneQ0JiwUbaem1SBwMpAZYParppKI3Uwit6kR7s=",
+        "owner": "nim-lang",
+        "repo": "nimony",
+        "rev": "95afaa04c950bca65dd34054e39aba68956b14ff",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nim-lang",
+        "repo": "nimony",
+        "rev": "95afaa04c950bca65dd34054e39aba68956b14ff",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1768818593,
@@ -75,6 +92,7 @@
         "checksums": "checksums",
         "csources": "csources",
         "nimble": "nimble",
+        "nimony": "nimony",
         "nixpkgs": "nixpkgs"
       }
     }
